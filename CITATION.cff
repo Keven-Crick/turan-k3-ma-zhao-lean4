@@ -3,6 +3,7 @@ message: "If you use this Lean 4 verification or kit, please cite it as below, a
 type: software
 title: "A Pure-Core Lean 4 Verification of Ma and Zhao's Disproof of Turán's Conjecture for Complete 3-Uniform Hypergraphs, with Explicit Finite-n Constants"
 version: "1.0.0"
+doi: "10.5281/zenodo.25386074"
 license: CC-BY-4.0
 authors:
   - family-names: "Crick"

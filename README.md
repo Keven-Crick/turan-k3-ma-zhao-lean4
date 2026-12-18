@@ -1,5 +1,7 @@
 # A pure-core Lean 4 verification of Ma and Zhao's disproof of Turán's conjecture for complete 3-uniform hypergraphs, with explicit finite-n constants
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25386074.svg)](https://doi.org/10.5281/zenodo.25386074) · **Zenodo (PDF + archive):** [10.5281/zenodo.25386074](https://zenodo.org/records/25386074) (Concept DOI: [10.5281/zenodo.25386073](https://doi.org/10.5281/zenodo.25386073)) · **Writeup:** [kevencrick.com/p/turan-k3-ma-zhao-lean4/](https://kevencrick.com/p/turan-k3-ma-zhao-lean4/)
+
 **Author:** Keven Crick (ORCID: 0009-0005-1705-5205)
 **Version:** 1.0.0 (December 18, 2026) · **Manuscript:** `latex/main.pdf`
 **License:** CC BY 4.0
