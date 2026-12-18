@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 verification or kit, please cite it as below, and cite Ma and Zhao (arXiv:2612.29241) for the mathematical result."
+type: software
+title: "A Pure-Core Lean 4 Verification of Ma and Zhao's Disproof of Turán's Conjecture for Complete 3-Uniform Hypergraphs, with Explicit Finite-n Constants"
+version: "1.0.0"
+license: CC-BY-4.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Turán density"
+  - "complete 3-uniform hypergraphs"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "Turán's conjecture for complete $3$-uniform hypergraphs is false"
+    authors:
+      - family-names: "Ma"
+        given-names: "Jie"
+      - family-names: "Zhao"
+        given-names: "Ziyuan"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.29241"
+    year: 2026

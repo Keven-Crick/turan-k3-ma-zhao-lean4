@@ -1,0 +1,25 @@
+\begin{thebibliography}{1}
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{goodman1959}
+A.~W. Goodman.
+\newblock On sets of acquaintances and strangers at any party.
+\newblock {\em The American Mathematical Monthly}, 66(9):778--783, 1959.
+
+\bibitem{mazhao2026}
+Jie Ma and Ziyuan Zhao.
+\newblock {Tur\'an}'s conjecture for complete $3$-uniform hypergraphs is false.
+\newblock arXiv:2612.29241, \url{https://arxiv.org/abs/2612.29241}, December
+  2026.
+
+\bibitem{sidorenko1995}
+Alexander Sidorenko.
+\newblock What we know and what we do not know about {Tur\'an} numbers.
+\newblock {\em Graphs and Combinatorics}, 11(2):179--199, 1995.
+
+\end{thebibliography}

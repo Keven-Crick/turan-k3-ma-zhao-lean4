@@ -1,0 +1,23 @@
+{
+  "title": "A Pure-Core Lean 4 Verification of Ma and Zhao's Disproof of Turán's Conjecture for Complete 3-Uniform Hypergraphs, with Explicit Finite-n Constants",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Jie Ma and Ziyuan Zhao (arXiv:2612.29241) disproved Turán's conjecture π(K_k^3) = 1 − 4/(k−1)² for every k ≥ 5; the disproof and its 13-class red/blue pair colouring are theirs. This record gives an independent machine-checked verification in pure-core Lean 4.37.0 (Init only, no Mathlib) and explicit constants valid for every number of vertices n: for every k ≥ 5 and every n there is a K_k^3-free 3-graph on n vertices with at least (1 − (4 − 6·10⁻¹⁸)/(k−1)²)·C(n,3) edges; at k = 5 the density is at least 3/4 + 5.73·10⁻¹⁸ and at k = 6 at least 21/25 + 3.67·10⁻¹⁹. A second file proves the finite form of Ma and Zhao's Theorem 1.1 at their stated parameters, with uniform excess 1.25·10⁻²²/(k−1)². All audited theorems depend only on propext, Classical.choice and Quot.sound; the files were checked with the official Lean 4.37.0 binaries on x86_64 and aarch64 with identical results, and the statement-bearing declarations were subjected to a specification-mutation test. The passage from these every-n bounds to the Turán density is the standard limit argument and is not formalized. The kit contains both Lean files, records of the official checks, axiom transcripts, a standard-library verifier with an optional live compile, and the mutation-test summary.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "Turán density",
+    "complete 3-uniform hypergraphs",
+    "hypergraph Turán problem",
+    "Erdős Problem 712",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

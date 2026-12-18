@@ -1,0 +1,187 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={A Pure-Core Lean 4 Verification of Ma and Zhao's Disproof of Turan's Conjecture for Complete 3-Uniform Hypergraphs, with Explicit Finite-n Constants},
+  pdfauthor={Keven Crick},
+  pdfsubject={Turan Density, Complete 3-Uniform Hypergraphs, Erdos Problem 712, Lean 4, Formal Verification}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Pure-Core Lean 4 Verification of Ma and Zhao's Disproof of Tur\'an's Conjecture}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} A Pure-Core Lean~4 Verification of Ma and Zhao's Disproof of\\[3pt]
+  Tur\'an's Conjecture for Complete $3$-Uniform Hypergraphs,\\[3pt]
+  with Explicit Finite-$n$ Constants}\\[10pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: CC-BY-4.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+Jie Ma and Ziyuan Zhao (\texttt{arXiv:2612.29241}) recently disproved Tur\'an's conjecture $\pi(K_k^3) = 1 - 4/(k-1)^2$ for every integer $k \ge 5$. \textbf{The disproof and the $13$-class red/blue pair coloring on which it rests are due to Ma and Zhao.} This paper provides an independent, self-contained, pure-core \texttt{Lean~4.37.0} verification (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) of the finite-$n$ lower-bound theorems underlying their disproof, together with explicit rational excess constants valid for \emph{every} integer $n \ge 0$ and every $k \ge 5$. Two companion modules are verified identically on both \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$: (1)~\nolinkurl{repro/lean/Solution.lean} ($772$ lines), which re-optimizes the class weights and free-pair probabilities inside Ma and Zhao's palette and certifies a $K_k^3$-free $3$-graph on $[n]$ with at least $(1 - (4 - 6\cdot 10^{-18})/(k-1)^2)\binom{n}{3}$ edges for every $k \ge 5$ and every $n \ge 0$ (and sharper explicit bounds at $k = 5$: $3/4 + 5.731\times 10^{-18}$, and $k = 6$: $21/25 + 3.668\times 10^{-19}$); and (2)~\nolinkurl{repro/lean/Ma_Zhao_Uniform.lean} ($1{,}486$ lines), which formalizes Ma and Zhao's construction at their own parameter scale ($\varepsilon = 10^{-8}$), yielding uniform excess $1.25\times 10^{-22}/(k-1)^2$ for every $k \ge 5$ and every $n$. The final passage from these every-$n$ finite bounds to the Tur\'an density $\pi(K_k^3) > 1 - 4/(k-1)^2$ is the standard monotone-limit argument and is explicitly left outside the pure-\texttt{Init} Lean code. All statement-bearing declarations pass a $184$-mutant specification anti-vacuity audit with zero untriaged falsifying alarms.
+\end{abstract}
+
+\section{Attribution, Scope, and Summary of Verified Theorems}
+\label{sec:intro}
+
+Tur\'an conjectured that the Tur\'an density of the complete $3$-uniform hypergraph $K_k^3$ satisfies $\pi(K_k^3) = 1 - 4/(k - 1)^2$ for every $k \ge 4$~\cite{sidorenko1995}. Ma and Zhao~\cite{mazhao2026} disproved this conjecture for every $k \ge 5$ by constructing a $13$-class red/blue pair coloring whose Goodman non-monochromatic triple count~\cite{goodman1959} plus a transversal red clique strictly exceeds $3/4$ for $k = 5$, lifting to $k = 6$ and all $k \ge 7$.
+
+\begin{scopebox}{Attribution, Non-Formalized Limit Step, and Scope Boundary}
+\small
+\textbf{Credit:} The disproof of Tur\'an's conjecture for $K_k^3$ ($k \ge 5$) and the underlying $13$-class red/blue coloring are entirely due to Ma and Zhao~\cite{mazhao2026}. This work contributes (i)~independent pure-core \texttt{Lean~4.37.0} verification (\texttt{Init} only, zero \texttt{Mathlib}) and (ii)~explicit finite-$n$ rational constants valid for every $n \ge 0$. \textbf{Scope:} No exact value of $\pi(K_k^3)$ is claimed; the case $k = 4$ ($\pi(K_4^3) = 5/9$) is not addressed; and the textbook monotone-limit step from every-$n$ bounds to $\pi(K_k^3)$ is stated below rather than formalized inside pure \texttt{Init}. Searches of arXiv, Zenodo, GitHub, \texttt{mathlib}, and \texttt{formal-conjectures} on December~18, 2026 returned no other Lean formalization of~\cite{mazhao2026} (reported as a search result, not a global priority claim).
+\end{scopebox}
+
+Table~\ref{tab:theorems} summarizes the certified theorems across the two pure-\texttt{Init} Lean~\texttt{4.37.0}~\cite{moura2021lean4} modules.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified finite-$n$ lower-bound theorems in \texttt{Solution.lean} (\texttt{33be49da\ldots}) and \texttt{Ma\_Zhao\_Uniform.lean} (\texttt{244fdc20\ldots}), valid for every $n \ge 0$ on both \texttt{x86\_64} and \texttt{aarch64}.}
+\label{tab:theorems}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.48}
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+\textbf{Module} & \textbf{Lean Theorem} & \textbf{Range} & \textbf{Certified Density Lower Bound ($\forall n \ge 0$, $K_k^3$-Free on $[n]$)} \\
+\midrule
+\texttt{Solution.lean} & \texttt{turan\_triples} & $k \ge 5$ & $1 - \dfrac{4 - 6\cdot 10^{-18}}{(k - 1)^2}$ (self-contained statement on \texttt{Nat}/\texttt{Bool}/\texttt{List} only) \\
+\rowcolor{RowShade}
+\texttt{Solution.lean} & \texttt{turan\_five} & $k = 5$ & $\dfrac{3}{4} + 5.7314913076109582044759940151 \times 10^{-18}$ ($13$-type weights) \\
+\texttt{Solution.lean} & \texttt{turan\_six} & $k = 6$ & $\dfrac{21}{25} + \dfrac{57314913076109582044759940151}{1.5625 \times 10^{47}} \approx \dfrac{21}{25} + 3.668 \times 10^{-19}$ ($16$-type) \\
+\rowcolor{RowShade}
+\texttt{Ma\_Zhao\_Uniform.lean} & \texttt{MZ.ma\_zhao} & $k \ge 5$ & $\exists a/b > 1 - 4/(k-1)^2$ with $\ge (a/b)\binom{n}{3}$ edges (\texttt{StrictDensity k}) \\
+\texttt{Ma\_Zhao\_Uniform.lean} & \texttt{MZ.ma\_zhao\_explicit} & $k \ge 5$ & $1 - \dfrac{4 - 1.25 \times 10^{-22}}{(k - 1)^2}$ (Ma--Zhao parameter scale $\varepsilon = 10^{-8}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Formal Statements and Passage to the Tur\'an Density}
+\label{sec:statements}
+
+\subsection{Definition-Unfolded Statement in \texttt{Solution.lean}}
+In \nolinkurl{repro/lean/Solution.lean} ($772$ lines: $764$-line proof plus seven \texttt{\#print axioms} checks), the headline theorem \texttt{turan\_triples} uses only \texttt{Nat}, \texttt{Bool}, and \texttt{List}, with zero auxiliary definitions from the file:
+
+\begin{theorem}[Uniform Explicit Finite-$n$ Bound, \textup{\texttt{turan\_triples}}]
+\label{thm:triples}
+For every $k \ge 5$ and every $n \ge 0$, there exists a Boolean predicate $E : \mathbb{N} \to \mathbb{N} \to \mathbb{N} \to \mathrm{Bool}$ such that:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item (\textbf{Symmetry}) $E(i, j, z) = E(j, i, z) = E(i, z, j)$ for all $i, j, z \in \mathbb{N}$.
+  \item (\textbf{Support on $[n]$}) $E(i, j, z) = \mathrm{true} \implies i, j, z < n$ and $i, j, z$ are pairwise distinct.
+  \item (\textbf{$K_k^3$-free}) Every duplicate-free list $s$ of $k$ vertices below $n$ contains three distinct elements $i, j, z \in s$ with $E(i, j, z) = \mathrm{false}$.
+  \item (\textbf{Edge count}) Letting $e$ count ordered distinct triples $(i, j, z) \in [n]^3$ with $E(i, j, z) = \mathrm{true}$ (six times the unordered edge count) and $N = n(n - 1)(n - 2) = 6\binom{n}{3}$,
+  \begin{equation*}
+    10^{18}(k - 1)^2 \cdot N \;\le\; 10^{18}(k - 1)^2 \cdot e + (4 \cdot 10^{18} - 6) \cdot N.
+  \end{equation*}
+\end{enumerate}
+\end{theorem}
+
+In \nolinkurl{repro/lean/Ma_Zhao_Uniform.lean} ($1{,}486$ lines), unordered increasing triples $i < j < l < n$ are enumerated directly by \texttt{triples n} (certified to satisfy $6\cdot|\texttt{triples n}| = n(n - 1)(n - 2)$ in \texttt{MZ.triple\_count}), \texttt{Free n k g} requires every strictly increasing $k$-tuple below $n$ to contain a non-edge, and \texttt{MZ.ma\_zhao\_explicit} proves $(8\cdot 10^{21}(k-1)^2 - 4\cdot 8\cdot 10^{21} + 1)\cdot n(n-1)(n-2) \le 6\cdot 8\cdot 10^{21}(k-1)^2 \cdot \texttt{edges n g}$.
+
+\subsection{Monotone-Limit Passage to \texorpdfstring{$\pi(K_k^3)$}{pi(K\_k\^{}3)} (Not Formalized in Pure \texttt{Init})}
+Because pure-core \texttt{Init} contains no real numbers or limits, the standard final step is stated on paper: for any fixed $3$-graph $F$, the ratio $\mathrm{ex}(n, F)/\binom{n}{3}$ is non-increasing in $n$~\cite{sidorenko1995}, so $\pi(F) = \lim_{n\to\infty} \mathrm{ex}(n, F)/\binom{n}{3}$ exists. Since Theorem~\ref{thm:triples} supplies a $K_k^3$-free $3$-graph on $[n]$ with density at least a fixed $n$-independent rational $c_k > 1 - 4/(k-1)^2$ for \emph{every} $n \ge 3$, we have $\mathrm{ex}(n, K_k^3)/\binom{n}{3} \ge c_k$ for all $n \ge 3$ and hence $\pi(K_k^3) \ge c_k > 1 - 4/(k-1)^2$.
+
+\section{Proof Architecture Inside Pure \texttt{Init}}
+\label{sec:proof}
+
+Both Lean files avoid real analysis, asymptotics, and asymptotic error terms entirely by working directly in exact integer arithmetic:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Kernel-Verified Finite Clique Obstructions (\texttt{MZ.test5}, \texttt{MZ.test6}):} Clique-freeness of Ma and Zhao's $13$-class $k = 5$ palette and independence-freeness of their $16$-class $k = 6$ palette~\cite[\S\S2--3]{mazhao2026} hold for \emph{every} choice of class sizes and free-pair colors, checked exhaustively over sorted class patterns and free-pair colorings by kernel evaluation (\texttt{decide +kernel}, zero axioms, zero \texttt{native\_decide}).
+  \item \textbf{Exact Integer Averaging and Conditional-Expectation Derandomization:} Exact rational/integer expectation over class and free-pair assignments gives the density bound for arbitrary $n \ge 0$, and deterministic conditional-expectation derandomization produces one concrete $K_k^3$-free hypergraph on $[n]$ without any $n \ge N_0$ threshold.
+  \item \textbf{Weight Re-Optimization and Uniform Weighted Join:} Because Ma and Zhao's clique-freeness holds for arbitrary weights inside their palette, \texttt{Solution.lean} re-optimizes the class weights and free-pair probabilities, raising the $k = 5$ excess to $5.731\times 10^{-18}$ ($> 11{,}300\times$ larger than the $1$-parameter $\varepsilon = 10^{-8}$ baseline). For $k \ge 7$, joining two models with normalized gains $\Delta_r, \Delta_s$ using masses $r/(r+s)$ and $s/(r+s)$ yields $\Delta_{r+s} = (r\Delta_r + s\Delta_s)/(r+s)$, preserving a uniform positive gain $\Delta_k \ge 6\cdot 10^{-18}$ across all $k \ge 5$.
+\end{enumerate}
+
+\section{Dual-ISA Verification, Anti-Vacuity Audit, and Disclosures}
+\label{sec:verify}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Dual-ISA Official Lean \texttt{4.37.0} Verification (\texttt{-j 1 -M 8192}):} Both modules pass with exit code \texttt{0}, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and byte-identical axiom tables on \texttt{x86\_64} (\texttt{Solution.lean}: $16.21\,\mathrm{s}$; \texttt{Ma\_Zhao\_Uniform.lean}: $37.34\,\mathrm{s}$) and \texttt{aarch64} ($7.60\,\mathrm{s}$ and $18.41\,\mathrm{s}$). All audited theorems depend solely on $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, with \texttt{MZ.test5} and \texttt{MZ.test6} completely axiom-free.
+  \item \textbf{Fail-Closed Verifier (\nolinkurl{repro/verify_all.py}):} Rejects $8/8$ built-in failing negative controls before checking manifest hashes, static hygiene, and dual-ISA records, emitting \nolinkurl{PASS_STATIC_AND_RECORDED} in default mode and \nolinkurl{PASS_STATIC_RECORDED_AND_LIVE} only after live Lean~\texttt{4.37.0} elaboration via \texttt{-{}-lean}.
+  \item \textbf{Statement-Bearing Specification Mutation Audit (\nolinkurl{mutant-triage/README.md}):} Across all $10$ statement-bearing windows covering \texttt{MZ.asEdges}, \texttt{turan\_triples}, \texttt{turan\_five}, \texttt{turan\_six}, \texttt{triples}, \texttt{edges}, \texttt{Free}, \texttt{StrictDensity}, \texttt{UniformDensity}, \texttt{ma\_zhao}, \texttt{uniform\_explicit}, \texttt{triple\_count}, and \texttt{ma\_zhao\_explicit}, $184$ mutants ran ($165$ killed, $16$ survived, $3$ timed out at $90\,\mathrm{s}$): $70$ falsifying-alarm mutants killed, $12/12$ unused-hypothesis weakenings killed, $12/12$ direct vacuity probes clear, and $4/4$ planted equivalent controls survived as required. Every surviving mutant and timeout is classified in \nolinkurl{mutant-triage/README.md} with $0$ untriaged falsifying alarms and $0$ fidelity defects (other internal proof helpers were exercised only as dependencies and carry no individual mutant claim).
+\end{itemize}
+
+\begin{remark}[Transparent Statement and Mutation Disclosures]
+\mbox{}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item The vertex-bound premise $i < n$ inside the clique clause of \texttt{turan\_triples} and \texttt{MZ.asEdges} is redundant: the proof establishes the clique bound for \emph{every} duplicate-free list of $k$ natural numbers (combined with property~2, support on $[n]$, both readings are equivalent).
+  \item In \texttt{Ma\_Zhao\_Uniform.lean}, \texttt{Free} is equivalent to requiring every $k$-subset of $[n]$ to contain a non-edge; stronger variants allowing vertex $n$ or repeated vertices are also proved.
+  \item Three mutants timed out at $90\,\mathrm{s}$ (\texttt{triples} $\to []$, and conclusion $\le\,\to\,<$ on \texttt{turan\_five}/\texttt{turan\_six}, each false at $n \in \{0, 3\}$); by rule they are recorded as undecided rather than killed.
+\end{enumerate}
+\end{remark}
+
+\section{Conclusion}
+We have independently verified in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only, zero \texttt{Mathlib}) the finite-$n$ lower-bound theorems behind Ma and Zhao's~\cite{mazhao2026} disproof of Tur\'an's conjecture for $K_k^3$ ($k \ge 5$), certifying both their $\varepsilon = 10^{-8}$ parameter scale and a re-optimized uniform bound $1 - (4 - 6\cdot 10^{-18})/(k - 1)^2$ valid for every $n \ge 0$ with dual-ISA kernel confirmation and full specification anti-vacuity triage.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

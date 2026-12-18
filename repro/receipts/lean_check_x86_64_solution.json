@@ -1,0 +1,50 @@
+{
+ "kind": "recorded_lean_check",
+ "note": "Sanitized record of an official Lean 4.37.0 check of repro/lean/Solution.lean (the checked copy had identical bytes under the file name RE1074SolutionLabCopy.lean). Recorded result only; verify_all.py does not re-run anything unless --lean is given.",
+ "isa": "x86_64",
+ "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+ "lean_bin_sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+ "lean_flags": [
+  "-j",
+  "1",
+  "-M",
+  "8192"
+ ],
+ "file": "Solution.lean",
+ "file_sha256": "33be49dab2afd96478b3a3c282afcf5733fa4b65144c19aeb7792affcd4f45cb",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "errors_count": 0,
+ "warnings_count": 0,
+ "elapsed_s": 16.207,
+ "theorems": {
+  "MZ.allGood": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "MZ.asEdges": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "MZ.test5": [],
+  "MZ.test6": [],
+  "turan_five": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "turan_six": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "turan_triples": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "date_utc": "2026-12-18"
+}

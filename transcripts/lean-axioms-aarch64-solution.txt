@@ -1,0 +1,15 @@
+# Lean 4.37.0 axiom transcript (aarch64, repro/lean/Solution.lean), sanitized
+# Reconstructed from the official run record: one line per declaration audited with `#print axioms`.
+# This is not a raw stdout capture. Run `python3 -IB repro/verify_all.py --lean <lean>` to obtain a live transcript.
+# Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+# lean binary sha256 0575085986a3f5e80231fe297f710449847b31248919325df4af334b8cd33735
+# file Solution.lean sha256 33be49dab2afd96478b3a3c282afcf5733fa4b65144c19aeb7792affcd4f45cb
+# errors 0  warnings 0  elapsed 7.598 s  theorems 7
+
+'MZ.allGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.asEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.test5' does not depend on any axioms
+'MZ.test6' does not depend on any axioms
+'turan_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'turan_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'turan_triples' depends on axioms: [propext, Classical.choice, Quot.sound]

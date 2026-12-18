@@ -1,0 +1,12 @@
+# Lean 4.37.0 axiom transcript (aarch64, repro/lean/Ma_Zhao_Uniform.lean), sanitized
+# Reconstructed from the official run record: one line per declaration audited with `#print axioms`.
+# This is not a raw stdout capture. Run `python3 -IB repro/verify_all.py --lean <lean>` to obtain a live transcript.
+# Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+# lean binary sha256 0575085986a3f5e80231fe297f710449847b31248919325df4af334b8cd33735
+# file Ma_Zhao_Uniform.lean sha256 244fdc20e1a3b3f1c46b9eb9f8a8a924ad50565caef3f041eee36eb92478ae17
+# errors 0  warnings 0  elapsed 18.412 s  theorems 4
+
+'MZ.ma_zhao' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.ma_zhao_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.triple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MZ.uniform_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
