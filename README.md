@@ -38,7 +38,7 @@ Two files of Lean 4.37.0, each importing only `Init`:
   - `turan_five` (k = 5): density ≥ 3/4 + 5.7314913076109582044759940151·10⁻¹⁸.
   - `turan_six` (k = 6): density ≥ 21/25 + 57314913076109582044759940151/(1.5625·10⁴⁷) ≈ 21/25 + 3.668·10⁻¹⁹.
 
-- **`repro/lean/Ma_Zhao_Uniform.lean`** (1,486 lines). It works at Ma and Zhao's own parameters (ε = 10⁻⁸). Its statement definitions are:
+- **`repro/lean/Ma_Zhao_Uniform.lean`** (1,486 lines). It formalizes Ma and Zhao's construction at a concrete parameter choice made in this formalization (ε = 10⁻⁸); Ma and Zhao's argument does not fix ε. Its statement definitions are:
   - `triples n`: every increasing triple i < j < l < n, each listed once;
   - `edges`: the number of such triples marked as edges;
   - `Free n k g`: every increasing list of k vertices below n contains a non-edge;
